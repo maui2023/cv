@@ -1,0 +1,659 @@
+:root {
+  --accent: #1f4e79;
+  --accent-light: #e8f0f7;
+  --text: #1a1f24;
+  --muted: #4b5563;
+  --border: #c9d6e2;
+  --bg-page: #eef2f6;
+  --bg-paper: #ffffff;
+  --toolbar-bg: #0f172a;
+  --danger: #b91c1c;
+  --success: #15803d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text);
+  font-family: "Georgia", "Liberation Serif", "Times New Roman", serif;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Screen Toolbar ---------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--toolbar-bg);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  border-bottom: 1px solid #1e293b;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.toolbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  background: var(--accent);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #e2e8f0;
+  background: #1e293b;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-chip input {
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.status-pill,
+.dirty-pill {
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.status-pill.connected {
+  background: #064e3b;
+  color: #a7f3d0;
+}
+
+.status-pill.static {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+.dirty-pill {
+  background: #78350f;
+  color: #fde68a;
+}
+
+.btn {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #334155;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+.btn-secondary.active {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+.modal-footer .btn-ghost {
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+/* ---------- CV Sheet Layout ---------- */
+.page-wrapper {
+  padding: 28px 16px 48px;
+}
+
+.cv-sheet {
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: var(--bg-paper);
+  padding: 18mm 18mm 16mm;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+  border-radius: 4px;
+  font-size: 10.5pt;
+}
+
+body.compact-print .cv-sheet {
+  font-size: 9.6pt;
+  line-height: 1.38;
+  padding: 13mm 15mm;
+}
+
+/* Header */
+.cv-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+.cv-header-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cv-name {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  line-height: 1.15;
+  text-align: center;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--accent);
+}
+
+.cv-header.no-photo .cv-name {
+  text-align: center;
+}
+
+.cv-contact {
+  margin-top: 8px;
+  text-align: center;
+  font-style: italic;
+  font-size: 9.8pt;
+  color: #1f2937;
+  line-height: 1.45;
+}
+
+.cv-contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cv-contact a:hover {
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+.cv-photo-wrap {
+  flex: 0 0 auto;
+}
+
+.cv-photo {
+  width: 96px;
+  height: 112px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  display: block;
+}
+
+/* Sections */
+.cv-section {
+  margin-top: 14px;
+  position: relative;
+}
+
+body.compact-print .cv-section {
+  margin-top: 10px;
+}
+
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.section-title {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cv-summary p {
+  margin: 0 0 8px;
+  text-align: left;
+  orphans: 3;
+  widows: 3;
+}
+
+.cv-summary p:last-child {
+  margin-bottom: 0;
+}
+
+/* Lists & Items */
+.cv-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.cv-list li {
+  margin-bottom: 3px;
+}
+
+.skill-list {
+  list-style: disc;
+}
+
+.skill-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Experience */
+.exp-item {
+  margin-bottom: 11px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+body.compact-print .exp-item {
+  margin-bottom: 8px;
+}
+
+.exp-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.exp-title {
+  margin: 0 0 3px;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #111827;
+}
+
+body.compact-print .exp-title {
+  font-size: 9.8pt;
+}
+
+/* Education */
+.edu-item {
+  margin-bottom: 6px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.edu-inst {
+  color: #374151;
+}
+
+/* Personal Info */
+.personal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.personal-sub {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+/* References */
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.6pt;
+}
+
+.ref-table td {
+  padding: 3px 8px 3px 0;
+  vertical-align: top;
+}
+
+.ref-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ref-num {
+  font-weight: 700;
+  width: 24px;
+}
+
+.ref-name {
+  font-weight: 700;
+}
+
+/* ---------- Edit Mode Controls ---------- */
+body.edit-mode .cv-section,
+body.edit-mode .cv-header {
+  outline: 1px dashed #cbd5e1;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+body.edit-mode .cv-section:hover,
+body.edit-mode .cv-header:hover {
+  outline-color: #3b82f6;
+}
+
+.edit-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.mini-btn {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  background: #e2e8f0;
+}
+
+.mini-btn.accent {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.mini-btn.danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: var(--danger);
+}
+
+.item-editable {
+  position: relative;
+}
+
+.item-actions {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* ---------- Modal Editor ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.modal-card {
+  background: #fff;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  border-radius: 10px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  max-height: calc(90vh - 120px);
+}
+
+.modal-footer {
+  padding: 12px 18px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  background: #f8fafc;
+}
+
+.field-group {
+  margin-bottom: 12px;
+}
+
+.field-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 4px;
+}
+
+.field-group input,
+.field-group textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #0f172a;
+}
+
+.field-group textarea {
+  min-height: 90px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field-hint {
+  font-size: 11.5px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.repeater-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  padding: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+.repeater-fields {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 120;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Responsive Screen ---------- */
+@media (max-width: 680px) {
+  .cv-sheet {
+    padding: 18px 16px;
+  }
+
+  .cv-header {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .personal-grid,
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ref-table,
+  .ref-table tbody,
+  .ref-table tr,
+  .ref-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .ref-table tr {
+    margin-bottom: 8px;
+  }
+}
+
+/* ---------- Smart PDF Print Rules ---------- */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  .edit-controls,
+  .item-actions {
+    display: none !important;
+  }
+
+  .page-wrapper {
+    padding: 0 !important;
+  }
+
+  .cv-sheet {
+    max-width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  body.edit-mode .cv-section,
+  body.edit-mode .cv-header {
+    outline: none !important;
+  }
+
+  .cv-contact a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}

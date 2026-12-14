@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nur Asmawi Bin Subri — CV</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Screen-only toolbar (automatically hidden when printing to PDF) -->
+  <header class="toolbar no-print" id="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-left">
+        <span class="brand-badge">CV</span>
+        <label class="toggle-chip" title="Show or hide profile photo">
+          <input type="checkbox" id="toggle-photo" />
+          <span>Photo</span>
+        </label>
+        <label class="toggle-chip" title="Show or hide references section">
+          <input type="checkbox" id="toggle-references" />
+          <span>References</span>
+        </label>
+        <label class="toggle-chip" title="Tighter spacing for compact PDF printing">
+          <input type="checkbox" id="toggle-compact" />
+          <span>Compact Print</span>
+        </label>
+      </div>
+
+      <div class="toolbar-right">
+        <span id="cms-status" class="status-pill hidden"></span>
+        <span id="dirty-badge" class="dirty-pill hidden">Unsaved changes</span>
+
+        <button type="button" id="btn-toggle-edit" class="btn btn-secondary hidden">
+          Edit Mode
+        </button>
+        <button type="button" id="btn-save" class="btn btn-success hidden">
+          Save to docs/
+        </button>
+        <button type="button" id="btn-discard" class="btn btn-ghost hidden">
+          Discard
+        </button>
+        <button type="button" id="btn-export-json" class="btn btn-ghost hidden">
+          Export JSON
+        </button>
+        <button type="button" id="btn-print" class="btn btn-primary">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main A4 CV Sheet -->
+  <main class="page-wrapper">
+    <article class="cv-sheet" id="cv-root" aria-label="Curriculum Vitae">
+      <!-- Rendered dynamically from cv-data.js -->
+    </article>
+  </main>
+
+  <!-- Part-by-part CMS Editor Modal (hidden in print) -->
+  <div class="modal-backdrop hidden no-print" id="editor-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Edit Section</h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close editor">&times;</button>
+      </div>
+      <form id="editor-form">
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Apply Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification (hidden in print) -->
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+
+  <script src="cv-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
