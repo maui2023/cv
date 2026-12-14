@@ -2,21 +2,22 @@
 
 # Nur Asmawi Bin Subri
 
-**CTO & DevSecOps Engineer** · Kuala Lumpur, Malaysia  
-[sabily.info](https://sabily.info) · [linkedin.com/in/nur-asmawi-subri](https://www.linkedin.com/in/nur-asmawi-subri)
+**CTO, DevSecOps Engineer & Full-Stack / AI Systems Architect** · Kuala Lumpur, Malaysia  
+[sabily.info](https://sabily.info) · [linkedin.com/in/nur-asmawi-subri](https://www.linkedin.com/in/nur-asmawi-subri) · [github.com/maui2023](https://github.com/maui2023) · [github.com/mauisabily](https://github.com/mauisabily)
 
 ---
 
 ## Overview
 
-Experienced DevSecOps Engineer with over a decade of hands-on expertise in networking, Linux administration, system engineering, and software development across on-premise and cloud environments. Open-source contributor and maintainer of Sabily OS, focused on automation, infrastructure-as-code, and CI/CD security.
+Experienced DevSecOps Engineer, Full-Stack Software Architect, and AI Systems Developer with over a decade of hands-on expertise in Linux administration, networking, enterprise systems, and software engineering across on-premise, homelab, and cloud environments. Maintainer of **Sabily OS**, actively building AI-driven automation (Gemini AI, OpenVINO, local LLMs), PoS/PoW blockchain systems (AyuCoin / CryptoNote), Proxmox VE/LXC tooling, fintech/e-commerce platforms, and interactive 2D/3D WebGL applications.
 
 ## Core Areas
 
-- **Programming & Web:** PHP, Laravel, Node.js, HTML5, CSS, JavaScript
-- **Databases:** MySQL, MariaDB, CockroachDB, MongoDB
-- **Cloud & DevOps:** AWS, Proxmox VE, CI/CD, Git, Bash, Docker, WSL, cPanel / CloudPanel / aaPanel
-- **OS & Security:** Ubuntu, Debian, Raspbian, Windows Server, Kali Linux, Firewall & System Hardening
+- **Languages & Frameworks:** PHP (5.6–8.4), Laravel (9–13, Filament), TypeScript, JavaScript, Python, Go, Dart/Flutter, C/C++, React, Three.js / WebGL, Node.js, HTML5, CSS3, TailwindCSS
+- **AI & Automation:** Google Gemini AI API, OpenVINO, Local LLM WebUI, AI Agents & Database-Backed AI, CI/CD, GitHub Actions, Bash
+- **Databases:** MySQL, MariaDB, SQLite3, CockroachDB, MongoDB
+- **Cloud, DevOps & OS:** AWS, Google Cloud, Proxmox VE / LXC, Docker, Git / Gitea, cPanel / CloudPanel / aaPanel, WSL, Sabily OS, Ubuntu, Debian, Raspbian, Windows Server
+- **Security & Blockchain:** Kali Linux, Firewall & System Hardening, PKI Architecture, CryptoNote / Scrypt & PoS Blockchain Engineering
 
 ## Experience Highlights
 

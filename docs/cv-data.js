@@ -16,33 +16,37 @@ window.CV_DATA = {
     "photo": "img/maui-001.jpg"
   },
   "summary": [
-    "Experienced and versatile DevSecOps Engineer with over a decade of hands-on expertise in networking, Linux administration, system engineering and software development. Proven ability to design, deploy and secure enterprise systems in both on-premise and cloud environments. Recognized for technical leadership, critical thinking and the ability to work under pressure while driving continuous improvement.",
-    "A passionate open-source contributor and maintainer of Sabily OS, skilled in automation, infrastructure-as-code, and cybersecurity integration within CI/CD pipelines. Committed to delivering reliable, scalable and secure IT solutions that align with organizational goals."
+    "Experienced DevSecOps Engineer, Full-Stack Software Architect, and AI Systems Developer with over a decade of hands-on expertise in Linux administration, networking, enterprise system engineering, and secure software delivery across on-premise, homelab, and cloud environments. Proven technical leader building scalable platforms spanning Laravel/PHP, TypeScript, Python, Go, Flutter, and interactive HTML5/WebGL 2D/3D applications.",
+    "Passionate open-source contributor and maintainer of Sabily OS, actively engineering AI-driven automation (Google Gemini AI, OpenVINO, local LLMs), PoS/PoW blockchain and CryptoNote systems (AyuCoin), Proxmox VE/LXC observability tools, fintech/e-commerce platforms, and CI/CD security pipelines."
   ],
   "skills": [
     {
-      "category": "Programming & Web",
-      "items": "PHP (5.6–8.x), HTML5, CSS, JavaScript, Laravel 9-12, NodeJS"
+      "category": "Languages & Web",
+      "items": "PHP (5.6–8.4), TypeScript, JavaScript, Python, Go, Dart, C/C++, HTML5, CSS3, Bash"
+    },
+    {
+      "category": "Frameworks & Platforms",
+      "items": "Laravel (9–13), Filament, Node.js, Flutter, React, Three.js / WebGL, PWA, TailwindCSS, Bootstrap"
+    },
+    {
+      "category": "AI, Vision & Automation",
+      "items": "Google Gemini AI API, OpenVINO (Intel AI Vision), Local LLM WebUI, AI Agents & DB-Backed AI, Telegram Bots"
     },
     {
       "category": "Databases",
-      "items": "MySQL, MariaDB, CockroachDB & MongoDB (NoSQL)"
+      "items": "MySQL, MariaDB, SQLite3 (incl. Encrypted Static Flows), CockroachDB, MongoDB (NoSQL)"
     },
     {
-      "category": "Cloud & DevOps",
-      "items": "AWS, Proxmox VE, CPanel, CloudPanel, aaPanel, Microsoft WSL"
+      "category": "Cloud, DevOps & Virtualization",
+      "items": "AWS, Google Cloud, Proxmox VE / LXC, Docker, GitHub Actions, CI/CD, Git / Gitea, cPanel, CloudPanel, aaPanel, Microsoft WSL"
     },
     {
       "category": "Operating Systems",
-      "items": "Ubuntu, Debian, Raspbian, Windows Server"
+      "items": "Sabily OS, Ubuntu, Debian, Raspbian, Windows Server"
     },
     {
-      "category": "Security & Networking",
-      "items": "Kali Linux, Firewall Configuration, System Hardening"
-    },
-    {
-      "category": "Tools & Automation",
-      "items": "CI/CD, Git, Bash Scripting, Docker (basic), NextCloud"
+      "category": "Security, Networking & Blockchain",
+      "items": "Kali Linux, Firewall Configuration, System Hardening, PKI Architecture, CryptoNote / Scrypt & PoS Blockchain (AyuCoin)"
     },
     {
       "category": "Design & Office Suite",
