@@ -80,7 +80,11 @@ window.CV_DATA = {
       "period": "Jun 2022 – Oct 2023",
       "bullets": [
         "Provided DevOps consultancy and open-source system customization.",
-        "Supported automation and monitoring strategies for scalable software deployments."
+        "Supported automation and monitoring strategies for scalable software deployments.",
+        "Implemented Proxmox VE Cluster for BERNAMA and KDN",
+        "Spearheaded the end-to-end infrastructure migration from VMware to Proxmox VE for PDRM",
+        "Managed deployment and maintenance as Technical Manager.",
+        "Manage Project BlackHound—the AI-driven enterprise cybersecurity platform developed by Datack Sdn Bhd."
       ]
     },
     {
@@ -90,8 +94,8 @@ window.CV_DATA = {
       "bullets": [
         "Maintained and enhanced Sabily OS (Ubuntu-based).",
         "Customized UM-HR System using Laravel 9.",
-        "Implemented Proxmox VE for BERNAMA and KDN; led VMware-to-Proxmox migration for PDRM.",
-        "Managed deployment and maintenance as Technical Manager."
+        "Migrate Windows Server to Proxmox VE (Aliran Ihsan Resources Berhad)",
+        "PHP WebApp for GGK Army UKA (Ujian Kemahiran Asas)"
       ]
     },
     {
