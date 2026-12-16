@@ -7,7 +7,7 @@ window.CV_DATA = {
   },
   "profile": {
     "name": "NUR ASMAWI BIN SUBRI",
-    "headline": "CTO | DevSecOps Engineer | Full-Stack & AI Systems Architect",
+    "headline": "DevSecOps Engineer | Full-Stack & AI Systems Architect",
     "location": "Dato Keramat, Kuala Lumpur",
     "phone": "+60 11-1145 8944",
     "email": "mauisabily@icloud.com",
