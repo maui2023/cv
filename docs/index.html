@@ -11,18 +11,30 @@
   <header class="toolbar no-print" id="toolbar">
     <div class="toolbar-inner">
       <div class="toolbar-left">
-        <span class="brand-badge">CV</span>
+        <div class="mode-switch" role="group" aria-label="Document Mode">
+          <button type="button" id="btn-mode-cv" class="mode-btn active">Full CV</button>
+          <button type="button" id="btn-mode-resume" class="mode-btn">Neat Resume</button>
+        </div>
+
         <label class="toggle-chip" title="Show or hide profile photo">
           <input type="checkbox" id="toggle-photo" />
           <span>Photo</span>
         </label>
-        <label class="toggle-chip" title="Show or hide references section">
+        <label class="toggle-chip" id="wrap-toggle-references" title="Show or hide references section">
           <input type="checkbox" id="toggle-references" />
           <span>References</span>
         </label>
         <label class="toggle-chip" title="Tighter spacing for compact PDF printing">
           <input type="checkbox" id="toggle-compact" />
-          <span>Compact Print</span>
+          <span>Compact</span>
+        </label>
+        <label class="toggle-chip hidden" id="wrap-resume-roles" title="How many recent roles to show in Resume">
+          <span>Roles</span>
+          <select id="select-resume-roles" class="toolbar-select">
+            <option value="3">Top 3</option>
+            <option value="4" selected>Top 4</option>
+            <option value="0">All</option>
+          </select>
         </label>
       </div>
 
@@ -42,6 +54,9 @@
         <button type="button" id="btn-export-json" class="btn btn-ghost hidden">
           Export JSON
         </button>
+        <button type="button" id="btn-generate-resume" class="btn btn-secondary hidden" title="Generate standalone docs/resume.html from this CV">
+          Generate Resume HTML
+        </button>
         <button type="button" id="btn-print" class="btn btn-primary">
           Print / Save PDF
         </button>
@@ -49,10 +64,13 @@
     </div>
   </header>
 
-  <!-- Main A4 CV Sheet -->
+  <!-- Main A4 Sheet -->
   <main class="page-wrapper">
     <article class="cv-sheet" id="cv-root" aria-label="Curriculum Vitae">
-      <!-- Rendered dynamically from cv-data.js -->
+      <p class="loading-fallback">Loading CV…</p>
+      <noscript>
+        <p><strong>JavaScript is required</strong> to render the interactive CV and Resume.</p>
+      </noscript>
     </article>
   </main>
 

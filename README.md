@@ -36,21 +36,21 @@ Experienced DevSecOps Engineer, Full-Stack Software Architect, and AI Systems De
 
 ---
 
-## Full CV Site & Local CMS (`docs/`)
+## Full CV, Neat Resume & Local CMS (`docs/`)
 
-The full printable CV is published as a static site in [`docs/`](docs/index.html) (ready for GitHub Pages) with smart A4 PDF print formatting and a local section-by-section CMS editor.
+The full printable CV is published as a static site in [`docs/`](docs/index.html) (ready for GitHub Pages) with a **Neat Resume** view ([`docs/resume.html`](docs/resume.html)), smart A4 PDF print formatting, and a local section-by-section CMS editor.
 
-### Edit Locally & Push Static Updates
+### Edit Locally, Generate Resume & Push Static Updates
 
 ```bash
 python3 cms.py
 ```
 
-1. Open `http://127.0.0.1:8080/?edit=1` in your browser.
-2. Click **Edit** on any section (or **+ Add** / reorder items), then click **Save to docs/**.
-3. Click **Print / Save PDF** for a smart A4 PDF export (with toggles for photo, references, and compact layout).
+1. Open `http://127.0.0.1:8080/?edit=1` (Full CV) or `http://127.0.0.1:8080/?mode=resume&edit=1` (Neat Resume) in your browser.
+2. Click **Edit** on any section (or **+ Add** / reorder items), then click **Save to docs/** (saves `docs/cv-data.js` and regenerates `docs/resume.html`).
+3. Switch between **Full CV** and **Neat Resume** anytime, tune **Top 3 / Top 4 / All** roles, and click **Print / Save PDF** for a clean A4 PDF export.
 4. Push the updated static files in `docs/` to Git:
 
 ```bash
-git add docs/ && git commit -m "Update CV" && git push
+git add docs/ && git commit -m "Update CV and Resume" && git push
 ```

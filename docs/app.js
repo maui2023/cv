@@ -21,17 +21,24 @@
   let state = deepClone(window.CV_DATA || {});
   let savedSnapshot = JSON.stringify(state);
   let editMode = false;
+  let viewMode = 'cv'; // 'cv' | 'resume'
   let localCmsAvailable = false;
   let activeModalCommit = null;
 
   const cvRoot = document.getElementById('cv-root');
+  const btnModeCv = document.getElementById('btn-mode-cv');
+  const btnModeResume = document.getElementById('btn-mode-resume');
   const togglePhoto = document.getElementById('toggle-photo');
   const toggleReferences = document.getElementById('toggle-references');
+  const wrapToggleReferences = document.getElementById('wrap-toggle-references');
   const toggleCompact = document.getElementById('toggle-compact');
+  const wrapResumeRoles = document.getElementById('wrap-resume-roles');
+  const selectResumeRoles = document.getElementById('select-resume-roles');
   const btnToggleEdit = document.getElementById('btn-toggle-edit');
   const btnSave = document.getElementById('btn-save');
   const btnDiscard = document.getElementById('btn-discard');
   const btnExportJson = document.getElementById('btn-export-json');
+  const btnGenerateResume = document.getElementById('btn-generate-resume');
   const btnPrint = document.getElementById('btn-print');
   const cmsStatus = document.getElementById('cms-status');
   const dirtyBadge = document.getElementById('dirty-badge');
@@ -71,9 +78,21 @@
 
   function syncToolbar() {
     const settings = state.settings || {};
+    const isResume = viewMode === 'resume';
+
+    btnModeCv.classList.toggle('active', !isResume);
+    btnModeResume.classList.toggle('active', isResume);
+    cvRoot.classList.toggle('resume-mode', isResume);
+
     togglePhoto.checked = settings.showPhoto !== false;
     toggleReferences.checked = settings.showReferences !== false;
     toggleCompact.checked = Boolean(settings.compactPrint);
+    wrapToggleReferences.classList.toggle('hidden', isResume);
+    wrapResumeRoles.classList.toggle('hidden', !isResume);
+
+    const maxRoles = settings.resumeMaxRoles !== undefined ? String(settings.resumeMaxRoles) : '4';
+    selectResumeRoles.value = maxRoles;
+
     document.body.classList.toggle('compact-print', Boolean(settings.compactPrint));
     document.body.classList.toggle('edit-mode', editMode);
 
@@ -85,14 +104,17 @@
     btnSave.classList.toggle('hidden', !editMode);
     btnDiscard.classList.toggle('hidden', !editMode || !dirty);
     btnExportJson.classList.toggle('hidden', !editMode);
+    btnGenerateResume.classList.toggle('hidden', !isResume && !editMode);
     cmsStatus.classList.toggle('hidden', !editMode);
+
+    btnPrint.textContent = isResume ? 'Print / Save Resume PDF' : 'Print / Save PDF';
 
     if (localCmsAvailable) {
       cmsStatus.textContent = 'Local CMS Connected';
-      cmsStatus.className = 'status-pill connected';
+      cmsStatus.className = editMode ? 'status-pill connected' : 'status-pill connected hidden';
     } else {
       cmsStatus.textContent = 'Static Mode (Save downloads file)';
-      cmsStatus.className = 'status-pill static';
+      cmsStatus.className = editMode ? 'status-pill static' : 'status-pill static hidden';
     }
   }
 
@@ -123,13 +145,11 @@
     `;
   }
 
-  function render() {
+  function buildCvHtml() {
     const p = state.profile || {};
     const settings = state.settings || {};
     const showPhoto = settings.showPhoto !== false && Boolean(p.photo);
     const showReferences = settings.showReferences !== false;
-
-    document.title = p.name ? `${p.name} — CV` : 'CV';
 
     const contactParts = [];
     if (p.location) contactParts.push(escapeHtml(p.location));
@@ -145,6 +165,9 @@
     if (p.linkedinLabel) {
       linkParts.push(`<a href="${escapeHtml(safeUrl(p.linkedinUrl))}" target="_blank" rel="noopener">${escapeHtml(p.linkedinLabel)}</a>`);
     }
+    if (p.githubLabel) {
+      linkParts.push(`<a href="${escapeHtml(safeUrl(p.githubUrl))}" target="_blank" rel="noopener">${escapeHtml(p.githubLabel)}</a>`);
+    }
 
     const headerEditBtn = editMode
       ? `<div class="edit-controls no-print" style="justify-content:center; margin-top:8px;">
@@ -152,10 +175,11 @@
          </div>`
       : '';
 
-    const html = `
+    return `
       <section class="cv-header ${showPhoto ? '' : 'no-photo'}">
         <div class="cv-header-main">
           <h1 class="cv-name">${escapeHtml(p.name)}</h1>
+          ${p.headline ? `<p class="cv-headline">${escapeHtml(p.headline)}</p>` : ''}
           <div class="cv-contact">
             <div>${contactParts.join(' | ')}</div>
             ${linkParts.length ? `<div>${linkParts.join(' | ')}</div>` : ''}
@@ -263,9 +287,189 @@
         </section>
       ` : ''}
     `;
+  }
 
-    cvRoot.innerHTML = html;
-    syncToolbar();
+  function buildResumeHtml(forStaticExport = false) {
+    const p = state.profile || {};
+    const settings = state.settings || {};
+    const showPhoto = settings.showPhoto !== false && Boolean(p.photo);
+    const maxRoles = Number(settings.resumeMaxRoles ?? 4);
+    const allJobs = state.experience || [];
+    const selectedJobs = maxRoles > 0 ? allJobs.slice(0, maxRoles) : allJobs;
+    const allowEdit = editMode && !forStaticExport;
+
+    const contactItems = [];
+    if (p.location) contactItems.push(`<span>${escapeHtml(p.location)}</span>`);
+    if (p.phone) contactItems.push(`<span>${escapeHtml(p.phone)}</span>`);
+    if (p.email) contactItems.push(`<a href="mailto:${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>`);
+    if (p.websiteLabel) {
+      contactItems.push(`<a href="${escapeHtml(safeUrl(p.websiteUrl))}" target="_blank" rel="noopener">${escapeHtml(p.websiteLabel)}</a>`);
+    }
+    if (p.linkedinLabel) {
+      contactItems.push(`<a href="${escapeHtml(safeUrl(p.linkedinUrl))}" target="_blank" rel="noopener">${escapeHtml(p.linkedinLabel)}</a>`);
+    }
+    if (p.githubLabel) {
+      contactItems.push(`<a href="${escapeHtml(safeUrl(p.githubUrl))}" target="_blank" rel="noopener">${escapeHtml(p.githubLabel)}</a>`);
+    }
+
+    const summaryText = (state.summary || []).join(' ');
+    const languages = ((state.personal && state.personal.languages) || []).join(', ');
+
+    const editSectionBtn = (section, label = 'Edit') =>
+      allowEdit
+        ? `<button type="button" class="mini-btn accent no-print" data-action="edit-section" data-section="${section}" style="float:right;">${label}</button>`
+        : '';
+
+    return `
+      <header class="resume-header">
+        <div class="resume-header-text">
+          <h1 class="resume-name">${escapeHtml(p.name)}</h1>
+          ${p.headline ? `<p class="resume-headline">${escapeHtml(p.headline)}</p>` : ''}
+          <div class="resume-contact-line">${contactItems.join('')}</div>
+          ${allowEdit ? `<div style="margin-top:6px;"><button type="button" class="mini-btn accent no-print" data-action="edit-section" data-section="profile">Edit Header &amp; Photo</button></div>` : ''}
+        </div>
+        ${showPhoto ? `
+          <div class="cv-photo-wrap">
+            <img class="resume-photo" src="${escapeHtml(safeUrl(p.photo))}" alt="${escapeHtml(p.name)}" />
+          </div>
+        ` : ''}
+      </header>
+
+      <section class="resume-section">
+        <h2 class="resume-section-title">
+          Executive Summary
+          ${editSectionBtn('summary')}
+        </h2>
+        <p class="resume-summary-text">${escapeHtml(summaryText)}</p>
+      </section>
+
+      <section class="resume-section">
+        <h2 class="resume-section-title">
+          Technical Core
+          ${allowEdit ? `<button type="button" class="mini-btn accent no-print" data-action="add-item" data-section="skills" style="float:right;">+ Add Skill</button>` : ''}
+        </h2>
+        <div class="resume-skills-grid">
+          ${(state.skills || []).map((sk, idx, arr) => `
+            <div class="resume-skill-card">
+              <span class="resume-skill-cat">${escapeHtml(sk.category)}:</span> ${escapeHtml(sk.items)}
+              ${allowEdit ? itemButtons('skills', idx, arr.length) : ''}
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2 class="resume-section-title">
+          Professional Experience
+          ${allowEdit ? `<button type="button" class="mini-btn accent no-print" data-action="add-item" data-section="experience" style="float:right;">+ Add Role</button>` : ''}
+        </h2>
+        ${selectedJobs.map((job, idx) => `
+          <div class="resume-exp-item">
+            <div class="resume-exp-top">
+              <div>
+                <span class="resume-exp-role">${escapeHtml(job.role)}</span>
+                <span class="resume-exp-company"> · ${escapeHtml(job.company)}</span>
+                ${allowEdit ? itemButtons('experience', idx, allJobs.length) : ''}
+              </div>
+              <span class="resume-exp-period">${escapeHtml(job.period)}</span>
+            </div>
+            <ul class="resume-bullets">
+              ${(job.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      </section>
+
+      <section class="resume-section">
+        <div class="resume-two-col">
+          <div>
+            <h2 class="resume-section-title">
+              Education
+              ${allowEdit ? `<button type="button" class="mini-btn accent no-print" data-action="add-item" data-section="education" style="float:right;">+ Add</button>` : ''}
+            </h2>
+            ${(state.education || []).map((ed, idx, arr) => `
+              <div class="resume-edu-item">
+                <strong>${escapeHtml(ed.degree)}</strong>${allowEdit ? itemButtons('education', idx, arr.length) : ''}<br />
+                <span>${escapeHtml(ed.institution)} (${escapeHtml(ed.period)})</span>
+              </div>
+            `).join('')}
+            ${languages ? `<div class="resume-edu-item" style="margin-top:6px;"><strong>Languages:</strong> ${escapeHtml(languages)}</div>` : ''}
+          </div>
+
+          <div>
+            <h2 class="resume-section-title">
+              Open-Source &amp; Projects
+              ${allowEdit ? `<button type="button" class="mini-btn accent no-print" data-action="add-item" data-section="projects" style="float:right;">+ Add</button>` : ''}
+            </h2>
+            <ul class="resume-bullets">
+              ${(state.projects || []).map((proj, idx, arr) => `
+                <li>
+                  ${escapeHtml(proj)}
+                  ${allowEdit ? itemButtons('projects', idx, arr.length) : ''}
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="resume-footer-note">References available upon request.</div>
+    `;
+  }
+
+  function buildStandaloneResumeDocument() {
+    const p = state.profile || {};
+    const title = p.name ? `${p.name} — Resume` : 'Resume';
+    const compactClass = state.settings && state.settings.compactPrint ? ' class="compact-print"' : '';
+    const innerHtml = buildResumeHtml(true);
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(title)}</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body${compactClass}>
+  <div class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div class="toolbar-left">
+        <span class="mode-btn active" style="cursor:default;">Neat Resume</span>
+        <a href="index.html" class="btn btn-ghost" style="text-decoration:none;">View Full CV</a>
+      </div>
+      <div class="toolbar-right">
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+  <main class="page-wrapper">
+    <article class="cv-sheet resume-mode" aria-label="Resume">
+      ${innerHtml}
+    </article>
+  </main>
+</body>
+</html>
+`;
+  }
+
+  function render() {
+    try {
+      if (!window.CV_DATA || !state.profile) {
+        throw new Error('CV data (cv-data.js) did not load. Please check that docs/cv-data.js exists.');
+      }
+      const p = state.profile || {};
+      const isResume = viewMode === 'resume';
+      document.title = p.name ? `${p.name} — ${isResume ? 'Resume' : 'CV'}` : 'CV';
+      cvRoot.innerHTML = isResume ? buildResumeHtml(false) : buildCvHtml();
+      syncToolbar();
+    } catch (err) {
+      cvRoot.innerHTML = `
+        <div class="render-error">
+          <strong>Unable to render CV:</strong> ${escapeHtml(err.message)}
+        </div>
+      `;
+    }
   }
 
   /* ---------- Modal Helpers ---------- */
@@ -314,6 +518,10 @@
           <label for="f-name">Full Name</label>
           <input id="f-name" name="name" value="${escapeHtml(p.name)}" required />
         </div>
+        <div class="field-group">
+          <label for="f-headline">Professional Headline (shown on Resume &amp; CV)</label>
+          <input id="f-headline" name="headline" value="${escapeHtml(p.headline || '')}" />
+        </div>
         <div class="field-row">
           <div class="field-group">
             <label for="f-location">Location</label>
@@ -348,6 +556,16 @@
             <input id="f-liurl" name="linkedinUrl" value="${escapeHtml(p.linkedinUrl)}" />
           </div>
         </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="f-ghlabel">GitHub Label</label>
+            <input id="f-ghlabel" name="githubLabel" value="${escapeHtml(p.githubLabel || '')}" />
+          </div>
+          <div class="field-group">
+            <label for="f-ghurl">GitHub URL</label>
+            <input id="f-ghurl" name="githubUrl" value="${escapeHtml(p.githubUrl || '')}" />
+          </div>
+        </div>
         <div class="field-group">
           <label for="f-photo">Photo Path (relative to docs/)</label>
           <input id="f-photo" name="photo" value="${escapeHtml(p.photo)}" />
@@ -362,6 +580,7 @@
       (fd) => {
         state.profile = {
           name: fd.get('name').trim(),
+          headline: fd.get('headline').trim(),
           location: fd.get('location').trim(),
           phone: fd.get('phone').trim(),
           email: fd.get('email').trim(),
@@ -369,6 +588,8 @@
           websiteUrl: fd.get('websiteUrl').trim(),
           linkedinLabel: fd.get('linkedinLabel').trim(),
           linkedinUrl: fd.get('linkedinUrl').trim(),
+          githubLabel: fd.get('githubLabel').trim(),
+          githubUrl: fd.get('githubUrl').trim(),
           photo: fd.get('photo').trim()
         };
       }
@@ -657,6 +878,16 @@
   });
 
   /* ---------- Toolbar Actions ---------- */
+  btnModeCv.addEventListener('click', () => {
+    viewMode = 'cv';
+    render();
+  });
+
+  btnModeResume.addEventListener('click', () => {
+    viewMode = 'resume';
+    render();
+  });
+
   togglePhoto.addEventListener('change', () => {
     state.settings = state.settings || {};
     state.settings.showPhoto = togglePhoto.checked;
@@ -673,6 +904,12 @@
     state.settings = state.settings || {};
     state.settings.compactPrint = toggleCompact.checked;
     syncToolbar();
+  });
+
+  selectResumeRoles.addEventListener('change', () => {
+    state.settings = state.settings || {};
+    state.settings.resumeMaxRoles = Number(selectResumeRoles.value);
+    render();
   });
 
   btnToggleEdit.addEventListener('click', () => {
@@ -694,6 +931,29 @@
   btnExportJson.addEventListener('click', () => {
     downloadText('cv-data.json', JSON.stringify(state, null, 2) + '\n', 'application/json');
     showToast('Exported cv-data.json');
+  });
+
+  btnGenerateResume.addEventListener('click', async () => {
+    const resumeDoc = buildStandaloneResumeDocument();
+    if (localCmsAvailable) {
+      try {
+        const resp = await fetch('/api/save-resume', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ html: resumeDoc })
+        });
+        const res = await resp.json();
+        if (!resp.ok || !res.ok) throw new Error(res.error || 'Resume save failed');
+        showToast('Generated docs/resume.html — ready to view or git push!');
+        return;
+      } catch (err) {
+        showToast(`Failed to save docs/resume.html: ${err.message}`);
+        return;
+      }
+    }
+
+    downloadText('resume.html', resumeDoc, 'text/html');
+    showToast('Downloaded standalone resume.html!');
   });
 
   function buildCvDataJs() {
@@ -722,9 +982,17 @@
         });
         const res = await resp.json();
         if (!resp.ok || !res.ok) throw new Error(res.error || 'Save failed');
+
+        // Also keep docs/resume.html automatically in sync when saving locally!
+        await fetch('/api/save-resume', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ html: buildStandaloneResumeDocument() })
+        });
+
         savedSnapshot = JSON.stringify(state);
         syncToolbar();
-        showToast('Saved to docs/cv-data.js — ready to git push!');
+        showToast('Saved docs/cv-data.js & docs/resume.html — ready to git push!');
         return;
       } catch (err) {
         showToast(`Local save failed: ${err.message}`);
@@ -765,28 +1033,44 @@
   });
 
   /* ---------- Init ---------- */
-  async function init() {
+  async function checkLocalCms() {
+    if (!window.location.protocol.startsWith('http') || !isLocalEnvironment()) {
+      return;
+    }
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 1500) : null;
+    try {
+      const resp = await fetch('/api/health', {
+        cache: 'no-store',
+        signal: controller ? controller.signal : undefined
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        localCmsAvailable = Boolean(data && data.ok);
+      }
+    } catch (_) {
+      localCmsAvailable = false;
+    } finally {
+      if (timer) clearTimeout(timer);
+      syncToolbar();
+    }
+  }
+
+  function init() {
     const local = isLocalEnvironment();
     btnToggleEdit.classList.toggle('hidden', !local);
 
-    if (window.location.protocol.startsWith('http') && local) {
-      try {
-        const resp = await fetch('/api/health', { cache: 'no-store' });
-        if (resp.ok) {
-          const data = await resp.json();
-          localCmsAvailable = Boolean(data && data.ok);
-        }
-      } catch (_) {
-        localCmsAvailable = false;
-      }
-    }
-
     const params = new URLSearchParams(window.location.search);
-    if (local && (params.get('edit') === '1' || localCmsAvailable)) {
-      editMode = params.get('edit') === '1';
+    if (params.get('mode') === 'resume') {
+      viewMode = 'resume';
+    }
+    if (local && params.get('edit') === '1') {
+      editMode = true;
     }
 
+    // Render synchronously immediately so the page never stays blank while probing /api/health
     render();
+    checkLocalCms();
   }
 
   init();

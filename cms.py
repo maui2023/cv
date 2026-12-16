@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local CMS server for editing and publishing the static CV site in docs/."""
+"""Local CMS server for editing and publishing the static CV & Resume site in docs/."""
 
 from __future__ import annotations
 
@@ -16,22 +16,39 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent
 DOCS_DIR = ROOT_DIR / "docs"
 DATA_FILE = DOCS_DIR / "cv-data.js"
+RESUME_FILE = DOCS_DIR / "resume.html"
 IMG_DIR = DOCS_DIR / "img"
 ALLOWED_IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
+
+
+class ReusableThreadingHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
 
 
 class CmsHandler(SimpleHTTPRequestHandler):
     """Serve static docs/ files and handle local CMS save/upload API calls."""
 
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".js": "application/javascript; charset=utf-8",
+        ".css": "text/css; charset=utf-8",
+        ".html": "text/html; charset=utf-8",
+        ".json": "application/json; charset=utf-8",
+    }
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(DOCS_DIR), **kwargs)
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+        self.send_header("Pragma", "no-cache")
+        super().end_headers()
 
     def _send_json(self, status: int, payload: dict) -> None:
         body = json.dumps(payload).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(body)
 
@@ -56,6 +73,9 @@ class CmsHandler(SimpleHTTPRequestHandler):
         if route == "/api/save":
             self._handle_save()
             return
+        if route == "/api/save-resume":
+            self._handle_save_resume()
+            return
         if route == "/api/upload-photo":
             self._handle_upload_photo()
             return
@@ -70,6 +90,19 @@ class CmsHandler(SimpleHTTPRequestHandler):
             tmp_file.write_text(content, encoding="utf-8")
             os.replace(tmp_file, DATA_FILE)
             self._send_json(HTTPStatus.OK, {"ok": True, "file": "docs/cv-data.js"})
+        except Exception as exc:
+            self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": str(exc)})
+
+    def _handle_save_resume(self) -> None:
+        try:
+            payload = self._read_json_body()
+            html = payload.get("html")
+            if not isinstance(html, str) or not html.strip():
+                raise ValueError("Missing generated resume HTML")
+            tmp_file = RESUME_FILE.with_suffix(".html.tmp")
+            tmp_file.write_text(html, encoding="utf-8")
+            os.replace(tmp_file, RESUME_FILE)
+            self._send_json(HTTPStatus.OK, {"ok": True, "file": "docs/resume.html"})
         except Exception as exc:
             self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": str(exc)})
 
@@ -100,15 +133,17 @@ class CmsHandler(SimpleHTTPRequestHandler):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run local CMS editor for docs/ CV site.")
+    parser = argparse.ArgumentParser(description="Run local CMS editor for docs/ CV & Resume site.")
     parser.add_argument("--port", type=int, default=8080, help="Port to listen on (default: 8080)")
     parser.add_argument("--no-open", action="store_true", help="Do not auto-open browser")
     args = parser.parse_args()
 
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), CmsHandler)
+    server = ReusableThreadingHTTPServer(("127.0.0.1", args.port), CmsHandler)
     url = f"http://127.0.0.1:{args.port}/?edit=1"
-    print(f"Local CV CMS running at {url}")
-    print("Edit any section, click 'Save to docs/', then git add docs/ && git push.")
+    resume_url = f"http://127.0.0.1:{args.port}/?mode=resume&edit=1"
+    print(f"Local CV CMS running at: {url}")
+    print(f"Neat Resume view at:     {resume_url}")
+    print("Edit any section, save to docs/, or generate docs/resume.html, then git push.")
     print("Press Ctrl+C to stop.")
 
     if not args.no_open:

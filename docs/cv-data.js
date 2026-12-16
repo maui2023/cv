@@ -2,10 +2,12 @@ window.CV_DATA = {
   "settings": {
     "showPhoto": true,
     "showReferences": true,
-    "compactPrint": false
+    "compactPrint": false,
+    "resumeMaxRoles": 4
   },
   "profile": {
     "name": "NUR ASMAWI BIN SUBRI",
+    "headline": "CTO | DevSecOps Engineer | Full-Stack & AI Systems Architect",
     "location": "Dato Keramat, Kuala Lumpur",
     "phone": "+60 11-1145 8944",
     "email": "mauisabily@icloud.com",
@@ -13,6 +15,8 @@ window.CV_DATA = {
     "websiteUrl": "https://sabily.info",
     "linkedinLabel": "linkedin.com/in/nur-asmawi-subri",
     "linkedinUrl": "https://www.linkedin.com/in/nur-asmawi-subri",
+    "githubLabel": "github.com/maui2023",
+    "githubUrl": "https://github.com/maui2023",
     "photo": "img/maui-001.jpg"
   },
   "summary": [
@@ -22,7 +26,7 @@ window.CV_DATA = {
   "skills": [
     {
       "category": "Languages & Web",
-      "items": "PHP (5.6–8.4), TypeScript, JavaScript, Python, Go, Dart, C/C++, HTML5, CSS3, Bash"
+      "items": "PHP (5.6–8.5), TypeScript, JavaScript, Python3, Go, Dart, C/C++, HTML5, CSS3, Bash, NodeJS"
     },
     {
       "category": "Frameworks & Platforms",
@@ -42,7 +46,7 @@ window.CV_DATA = {
     },
     {
       "category": "Operating Systems",
-      "items": "Sabily OS, Ubuntu, Debian, Raspbian, Windows Server"
+      "items": "Ubuntu, Debian Family, Raspbian, Windows Desktop & Server"
     },
     {
       "category": "Security, Networking & Blockchain",
@@ -50,18 +54,32 @@ window.CV_DATA = {
     },
     {
       "category": "Design & Office Suite",
-      "items": "Adobe Creative Suite, Google Sketch, Microsoft Office"
+      "items": "Adobe Creative Suite, Google Sketch, Microsoft Office, OnlyOffice"
     }
   ],
   "experience": [
     {
-      "role": "Chief Technology Officer & DevSecOps",
+      "role": "FullStack Developer & Trainer",
+      "company": "BeSpoke Intergrated Sdn Bhd",
+      "period": "Jan 2026 - Present",
+      "bullets": [
+        "Web & System Development (ZakatAnda.com.my): Built and deployed a comprehensive web platform using Laravel and HornetCloud.io.",
+        "System Development (Pios.com.my): Developed and launched a custom web system for Pios.com.my from the ground up.",
+        "Platform Contribution (PrestasiPlus.cloud): Contributed to application development and system improvements on PrestasiPlus.cloud.",
+        "Technical Support (HornetCloud.io): Delivered cloud infrastructure and technical support to ensure smooth platform operations.",
+        "Technical Training – Web Development (LZNK): Conducted a comprehensive Laravel & Filament training program for Lembaga Zakat Negeri Kedah (LZNK).",
+        "Technical Training – Cybersecurity (LZNK): Trained Lembaga Zakat Negeri Kedah (LZNK) personnel on Wazuh for security monitoring and threat detection."
+      ]
+    },
+    {
+      "role": "DevSecOps",
       "company": "Raisd AI Sdn. Bhd.",
-      "period": "Feb 2024 – Present",
+      "period": "Feb 2024 – Nov 2025",
       "bullets": [
         "Spearheading DevSecOps initiatives for Limkokwing University systems.",
         "Maintainer for LKW CMS1 & CMS3, ensuring high uptime and security compliance.",
-        "Leading development of a new LMS for short courses (PHP Core)."
+        "Leading development of a new LMS for short courses (PHP Core).",
+        "Acting Chief Technology Officer (Temporary)."
       ]
     },
     {
@@ -131,7 +149,9 @@ window.CV_DATA = {
   "projects": [
     "Maintainer of Sabily OS (open-source Ubuntu-based distribution).",
     "Developed Zakat-Calc for Linux (financial calculator for Zakat).",
-    "Mentored junior developers in Linux programming using GAMBAS."
+    "Mentored junior developers in Linux programming using GAMBAS.",
+    "MOSC (Malaysian Open Source Community) Members.",
+    "GitHub: https://github.com/maui2023 & https://github.com/mauisabily"
   ],
   "personal": {
     "languages": [
